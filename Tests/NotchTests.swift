@@ -15,12 +15,8 @@ enum NotchTests {
         for feature in AppFeature.allCases { defaults.set(false, forKey: feature.availabilityKey) }
         suite.expect(!NotchModule.system.isAvailable(in: defaults), "System stays unavailable without an installed monitor")
         defaults.set(true, forKey: AppFeature.fanControl.availabilityKey)
-        suite.expect(NotchModule.system.isAvailable(in: defaults)
-                     && NotchSupport.systemCardCount(hasBattery: false, fans: 1, in: defaults) == 1,
-                     "fan control alone makes its containing System page reachable")
-        suite.expect(NotchModule.system.isAvailable(in: defaults)
-                     && NotchSupport.systemCardCount(hasBattery: false, fans: 0, in: defaults) == 0,
-                     "System remains reachable while waiting for the first fan sample")
+        suite.expect(NotchModule.system.isAvailable(in: defaults) == AppInfo.hasDeveloperID,
+                     "fan control opens the System page only in a build that can drive the fans")
         defaults.set(false, forKey: AppFeature.fanControl.availabilityKey)
         defaults.set(true, forKey: AppFeature.connectedDevices.availabilityKey)
         defaults.set(false, forKey: DefaultsKey.menuBarConnectedDevices)
@@ -2297,8 +2293,8 @@ enum NotchTests {
         suite.expect(firstDefaults[DefaultsKey.notchGesturesEnabled] as? Bool == true
                      && firstDefaults[DefaultsKey.notchHapticFeedback] as? Bool == true
                      && firstDefaults[DefaultsKey.notchReturnHome] as? Bool == false
-                     && firstDefaults[DefaultsKey.notchCoversMenus] as? Bool == true,
-                     "gestures, haptics, last page and coverage over menus start selected")
+                     && firstDefaults[DefaultsKey.notchCoversMenus] as? Bool == false,
+                     "gestures, haptics and last page start selected, and app menus stay uncovered")
         let enabledByDefault = [DefaultsKey.notchNotificationsEnabled, DefaultsKey.notchCameraEnabled,
                                 DefaultsKey.notchDownloadsEnabled,
                                 DefaultsKey.notchLyricsEnabled, DefaultsKey.notchQueueEnabled,

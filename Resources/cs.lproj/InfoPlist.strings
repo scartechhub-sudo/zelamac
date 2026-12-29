@@ -14,7 +14,7 @@
 "NSCameraUsageDescription" = "ZelaMac zobrazuje vaši kameru jen v okně náhledu, které otevřete, abyste před hovorem viděli, jak vypadáte. Nic se nenahrává a nic neopustí váš Mac.";
 
 /* macOS Downloads folder permission prompt. */
-"NSDownloadsFolderUsageDescription" = "ZelaMac kontroluje místní metadata ve složce Stažené soubory, aby prověřil, uspořádal nebo přesunul do Koše jen potvrzené soubory z WhatsAppu, které vyberete. Čištění také hledá zapomenuté snímky obrazovky, pokud je sem ukládáte.";
+"NSDownloadsFolderUsageDescription" = "ZelaMac hledá ve složce Stahování duplicitní kopie a zbytky a do koše přesune jen to, co povolíte.";
 
 /* macOS user-selected organizer destination prompts. */
 "NSDesktopFolderUsageDescription" = "ZelaMac uspořádává potvrzené stažené soubory z WhatsAppu do cílové složky, kterou výslovně vyberete. Čištění také hledá zapomenuté snímky obrazovky, pokud je sem ukládáte.";

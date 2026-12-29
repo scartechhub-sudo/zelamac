@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZelaMac: a IA que cuida do seu Mac</title>
+<meta name="description" content="Veja o que está pesando no seu Mac, entenda em português e limpe sem susto. Grátis e de código aberto.">
+<meta property="og:title" content="ZelaMac: a IA que cuida do seu Mac">
+<meta property="og:description" content="Entenda o que está pesando e limpe sem susto. Grátis e de código aberto.">
+<meta name="theme-color" content="#0B6E5F">
+<link rel="icon" href="icone.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#inicio"><img src="icone.png" alt="" width="36" height="36">ZelaMac</a>
+  <nav aria-label="Principal"><a href="#ia">IA</a><a href="#limpeza">Limpeza</a><a href="#instalar">Instalar</a><a href="#duvidas">Dúvidas</a></nav>
+</header>
+<main id="inicio">
+  <section class="abertura">
+    <div>
+      <h1>A IA que cuida do&nbsp;seu&nbsp;Mac.</h1>
+      <p class="guia">Veja o que está ocupando espaço, esquentando ou travando. O ZelaMac explica em português e você decide o que fazer.</p>
+      <p class="acoes">{{DOWNLOAD}}</p>
+      <p class="miudo">Grátis · macOS 14 ou mais novo · Macs com chip Apple (M1 em diante) · Sem conta e sem telemetria</p>
+    </div>
+    <figure class="painel" aria-label="Exemplo da aba IA">
+      <p class="rotulo">IA</p>
+      <div class="cartao">
+        <h2>Disco quase cheio: restam 5,6 GB</h2>
+        <p>Com pouco espaço, o macOS fica sem folga para a memória virtual e tudo trava mais.</p>
+        <span class="falso">Ver o que ocupa espaço</span>
+      </div>
+      <div class="cartao">
+        <h2>Downloads sempre em ordem</h2>
+        <p>12 arquivos na Lixeira (48 MB)</p>
+        <span class="falso">Desfazer</span>
+      </div>
+      <figcaption>Exemplo ilustrativo</figcaption>
+    </figure>
+  </section>
+
+  <section id="ia" class="faixa">
+    <h2>Pergunte por que o Mac está lento.</h2>
+    <p>Se você já usa o Claude Code, o ZelaMac pede a ele que leia os números do seu Mac e responda em frases simples. Antes de enviar, você pode ver o que vai: a sua pergunta, números e nomes de apps. Nomes e conteúdo de arquivos ficam no Mac.</p>
+    <p>A IA só sugere. Ela não apaga nada e não executa comandos. Sem ela, o diagnóstico feito no próprio Mac continua funcionando.</p>
+  </section>
+
+  <section id="limpeza" class="duas">
+    <div>
+      <h2>Aqueles PDFs repetidos nos Downloads? Resolvido.</h2>
+      <p>Você vê a lista, escolhe as regras e liga. Depois disso, uma vez por dia o ZelaMac move para a Lixeira:</p>
+    </div>
+    <ul>
+      <li><strong>Cópias idênticas.</strong> Uma sempre fica.</li>
+      <li><strong>Restos do Word e do Excel</strong>, aqueles arquivos que começam com ~$.</li>
+      <li><strong>PDFs parados</strong>, se você quiser, de 1 a 60 dias.</li>
+      <li><strong>Mudou de ideia?</strong> Desfaça com um clique enquanto o arquivo estiver na Lixeira.</li>
+    </ul>
+  </section>
+
+  <section class="duas">
+    <div><h2>Tela cheia volta a ser tela cheia.</h2></div>
+    <div><p>O botão verde funciona como a Apple fez: a janela ocupa tudo e a barra de menus e o Dock saem da frente. Prefere só maximizar? É uma opção, desligada de fábrica.</p></div>
+  </section>
+
+  <section class="duas">
+    <div><h2>E mais, só se você quiser.</h2></div>
+    <div><p>Volume por app, janelas lado a lado, histórico do que você copiou, capturas de tela, desinstalador, monitor de processador, memória, disco e bateria. Você liga apenas o que usa.</p></div>
+  </section>
+
+  <section id="instalar" class="faixa">
+    <h2>Como instalar</h2>
+    <ol>
+      <li>Baixe o ZelaMac e arraste para a pasta Aplicativos.</li>
+      <li>Abra. O macOS vai avisar que não conhece o desenvolvedor. Feche o aviso.</li>
+      <li>Vá em <strong>Ajustes do Sistema › Privacidade e Segurança</strong>, role até Segurança e clique em <strong>Abrir Mesmo Assim</strong>.</li>
+    </ol>
+    <p>Pode acontecer de novo quando você baixar uma versão nova, porque o projeto ainda não tem a assinatura paga da Apple. <a href="https://support.apple.com/pt-br/102445">Veja a explicação da Apple</a>.</p>
+    <p class="acoes">{{DOWNLOAD}}</p>
+  </section>
+
+  <section id="duvidas" class="duvidas">
+    <h2>Dúvidas</h2>
+    <details><summary>É grátis mesmo?</summary><p>O app inteiro é grátis e tem código aberto. A IA usa a sua conta do Claude (plano pago ou API), cobrada pela Anthropic. Ela é opcional.</p></details>
+    <details><summary>Vai deixar meu Mac mais rápido?</summary><p>Depende da causa. O ZelaMac mostra o que pesa e ajuda a resolver. Ele não faz milagre.</p></details>
+    <details><summary>Pode apagar algo importante?</summary><p>As regras diárias só movem para a Lixeira e deixam tudo registrado. Confira antes de esvaziá-la: depois disso, não dá para desfazer.</p></details>
+    <details><summary>Por que o espaço livre não aumentou?</summary><p>Os arquivos continuam na Lixeira até você esvaziá-la.</p></details>
+    <details><summary>O que sai do meu Mac?</summary><p>Não há telemetria. O app acessa a internet para procurar atualizações, para a IA quando você clica em Analisar e para recursos online que você usar, como letras de música.</p></details>
+    <details><summary>Qual a diferença para o Vorssaint?</summary><p>O ZelaMac nasceu do código aberto dele. Mudamos a tela cheia de fábrica, criamos a aba IA e a limpeza dos Downloads com desfazer.</p></details>
+    <details><summary>Funciona em Mac Intel?</summary><p>Não. É preciso um chip Apple, do M1 em diante.</p></details>
+  </section>
+</main>
+<footer>
+  <p>ZelaMac é uma versão independente e modificada do <a href="https://github.com/vorssaint/vorssaint-utils">Vorssaint</a>, distribuída sob a licença GPL-3.0. {{SOURCE}} Obrigado ao autor e aos colaboradores.</p>
+  <p>Sem vínculo com Vorssaint, Anthropic ou Apple. Mac é marca da Apple Inc. Claude é marca da Anthropic.</p>
+</footer>
+</body>
+</html>

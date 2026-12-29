@@ -6,6 +6,24 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-28
+
+### Summary
+First ZelaMac release, based on Vorssaint 3.4.7. It adds an AI tab that explains how your Mac is doing, daily tidying of Downloads with undo, and real full screen out of the box. Entries for 3.4.7 and earlier describe the original project.
+
+### Added
+- The AI tab explains what is taking space, using memory or running hot. It can ask your own Claude through Claude Code. It shows which data is sent, and the AI never deletes anything.
+- Tidy Downloads moves identical copies and Office leftovers to the Trash once a day after you turn it on. You can add old PDFs, see every file it moved and undo.
+- Measure large folders that grow unnoticed, such as caches and AI models.
+
+### Changed
+- The green button uses macOS full screen. Maximizing a window instead is still available, and it is off unless you turn it on.
+- Dynamic Island hides in full screen and no longer covers app menus by default.
+- ZelaMac has its own name, icon and settings. It can be installed next to Vorssaint, but run only one of them at a time.
+
+### Removed
+- Fan control, link sharing and automatic installation of updates are unavailable in this version. ZelaMac opens the download page when there is an update.
+
 ## [3.4.7] - 2026-12-21
 
 ### Summary

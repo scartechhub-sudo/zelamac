@@ -14,7 +14,7 @@
 "NSCameraUsageDescription" = "El ZelaMac mostra la càmera només a la finestra de previsualització que obres, perquè puguis comprovar com et veus abans d’una trucada. No es grava res i res no surt del Mac.";
 
 /* macOS Downloads folder permission prompt. */
-"NSDownloadsFolderUsageDescription" = "El ZelaMac consulta les metadades locals de Descàrregues per revisar, organitzar o enviar a la paperera només els arxius confirmats del WhatsApp que tries. El Netejador també cerca captures oblidades si hi deses les captures.";
+"NSDownloadsFolderUsageDescription" = "ZelaMac mira la carpeta Baixades per trobar còpies repetides i restes, i només mou a la Paperera el que permetis.";
 
 /* macOS user-selected organizer destination prompts. */
 "NSDesktopFolderUsageDescription" = "El ZelaMac organitza les descàrregues confirmades del WhatsApp a la carpeta de destinació que tries expressament. El Netejador també cerca captures oblidades si hi deses les captures.";

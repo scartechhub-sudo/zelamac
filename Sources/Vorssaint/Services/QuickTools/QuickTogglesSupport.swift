@@ -108,6 +108,7 @@ enum QuickTogglesSupport {
     /// to finish the pass from here.
     static let vorssaintBundleIdentifiers = [
         "app.zelamac",
+        "app.zelamac",
         "app.zelamac.dev",
     ]
 

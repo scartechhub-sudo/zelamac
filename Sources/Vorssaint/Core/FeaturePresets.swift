@@ -33,9 +33,9 @@ enum FeaturePreset: String, CaseIterable, Identifiable {
         case .essential:
             return [.mixer, .keepAwake,
                     .monitorCPU, .monitorGPU, .monitorMemory,
-                    .monitorNetwork, .monitorDisk, .monitorPower]
+                    .monitorNetwork, .monitorDisk, .monitorPower, .cleaner]
         case .windows:
-            return [.switcher, .windowLayout, .dockPreview, .dockClick, .windowMaximizer]
+            return [.switcher, .windowLayout, .dockPreview, .dockClick]
         case .battery:
             // The lean monitor: battery, memory pressure and the processor,
             // with nothing that listens to input events.
@@ -53,8 +53,7 @@ enum FeaturePreset: String, CaseIterable, Identifiable {
         case .windows:
             return [DefaultsKey.switcherEnabled,
                     DefaultsKey.dockPreviewEnabled,
-                    DefaultsKey.dockClickMinimize,
-                    DefaultsKey.windowMaximizeEnabled]
+                    DefaultsKey.dockClickMinimize]
         }
     }
 

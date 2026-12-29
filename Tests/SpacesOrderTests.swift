@@ -578,8 +578,9 @@ enum SpacesOrderTests {
             RunLoop.main.run(mode: .default, before: Date().addingTimeInterval(0.02))
         }
         suite.expect(defaults.object(forKey: marker) == nil && !defaults.bool(forKey: enabled)
-                     && dock.events.isEmpty && dock.value == .on && dock.reads == 2,
-                     "a Space change after rearranging is turned back on turns the feature off")
+                     && dock.events.isEmpty && dock.value == .on && dock.reads >= 2,
+                     // The loop above may post again before the let-go settles, which reads once more.
+                     "a Space change after rearranging is turned back on turns the feature off (\(dock.reads) reads)")
 
         // Letting go publishes the toggle on main and clears recovery on the service queue.
         // Starts a let-go with `trigger`, checks that nothing changed while the

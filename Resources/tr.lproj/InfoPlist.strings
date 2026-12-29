@@ -14,7 +14,7 @@
 "NSCameraUsageDescription" = "ZelaMac, kameranızı yalnızca açtığınız önizleme penceresinde gösterir; böylece aramadan önce nasıl göründüğünüzü kontrol edebilirsiniz. Hiçbir şey kaydedilmez veya Mac'inizden çıkmaz.";
 
 /* macOS Downloads folder permission prompt. */
-"NSDownloadsFolderUsageDescription" = "ZelaMac, yalnızca seçtiğiniz doğrulanmış WhatsApp dosyalarını incelemek, düzenlemek veya Çöp Sepeti'ne taşımak için İndirilenler'deki yerel meta verileri denetler. Ekran görüntülerinizi buraya kaydediyorsanız Temizlik unutulan ekran görüntülerini de arar.";
+"NSDownloadsFolderUsageDescription" = "ZelaMac, İndirilenler klasöründe yinelenen kopyaları ve artıkları arar ve yalnızca izin verdiklerinizi Çöp Sepeti’ne taşır.";
 
 /* macOS user-selected organizer destination prompts. */
 "NSDesktopFolderUsageDescription" = "ZelaMac, doğrulanmış WhatsApp indirmelerini açıkça seçtiğiniz bir hedef klasörde düzenler. Ekran görüntülerinizi buraya kaydediyorsanız Temizlik unutulan ekran görüntülerini de arar.";

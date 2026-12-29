@@ -1,16 +1,5 @@
-# Trademarks
+# Marcas
 
-The source code in this repository is licensed under GPL-3.0-or-later. That
-license covers copyright in the source code only.
+A licença GPL-3.0-or-later cobre o código. Ela não dá permissão para usar o nome ou o ícone do ZelaMac em versões modificadas: use identidade própria.
 
-The GPL license does not grant permission to use the Vorssaint name, logo, icon,
-bundle identity, trade dress, official branding, or any signing identity
-controlled by the project maintainer.
-
-Official Vorssaint builds are distributed only by the project maintainer.
-Unofficial forks and redistributed builds must use a different name, app icon,
-bundle identifier, signing identity, update feed, and any other branding that
-could imply endorsement or official status.
-
-Do not present a modified build as Vorssaint or as an official release unless
-you have explicit permission from the project maintainer.
+O ZelaMac é uma versão independente do Vorssaint. O nome, o logotipo, o ícone e a identidade do Vorssaint pertencem ao projeto original e não são usados aqui, a não ser em texto, para dar o crédito e indicar a origem do código.

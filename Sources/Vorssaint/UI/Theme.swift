@@ -8,9 +8,9 @@ enum Theme {
     /// Near-black background behind the brand mark. Neutral greys into black, no
     /// colour cast, with just a hint of depth so the badge does not read as flat.
     static let spaceGradient = LinearGradient(
-        colors: [Color(white: 0.10),
-                 Color(white: 0.04),
-                 Color.black],
+        colors: [Color(red: 0.07, green: 0.50, blue: 0.43),
+                 Color(red: 0.04, green: 0.43, blue: 0.37),
+                 Color(red: 0.03, green: 0.31, blue: 0.27)],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )

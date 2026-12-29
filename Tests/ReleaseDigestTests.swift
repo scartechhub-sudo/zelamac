@@ -35,7 +35,9 @@ enum ReleaseDigestTests {
             }
         }
         let recent = Array(listed.prefix(13).reversed())
-        for (from, to) in zip(recent, recent.dropFirst()) {
+        // ZelaMac starts again at 1.0.0 above the original project's 3.x entries.
+        for (from, to) in zip(recent, recent.dropFirst())
+        where from.compare(to, options: .numeric) == .orderedAscending {
             let digest = ReleaseDigest.make(from: from, to: to, changelog: changelog)
             suite.expect(!digest.changes.isEmpty, "the update \(from) → \(to) has entries for What's New")
             let sections = WhatsNewSupport.sections(

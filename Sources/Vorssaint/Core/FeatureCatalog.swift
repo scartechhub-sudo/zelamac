@@ -227,7 +227,8 @@ extension AppFeature {
     }
 
     func isAvailable(in defaults: UserDefaults) -> Bool {
-        defaults.bool(forKey: availabilityKey)
+        if self == .fanControl, !AppInfo.hasDeveloperID { return false }
+        return defaults.bool(forKey: availabilityKey)
     }
 
     /// The feature's own enable keys; any one being true means the feature is
@@ -312,6 +313,9 @@ extension AppFeature {
         case .windowLayout: return [DefaultsKey.windowLayoutShortcutsEnabled]
         case .audioPriority: return enabledKeys
         case .notchLiveEqualizer: return []
+        // The green button keeps meaning full screen until the person says
+        // otherwise, even right after installing the feature.
+        case .windowMaximizer: return []
         default: return enabledKeys.first.map { [$0] } ?? []
         }
     }

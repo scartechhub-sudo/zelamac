@@ -235,7 +235,7 @@ private struct UpdateSupportContent: View {
 
             VStack(alignment: .leading, spacing: 12) {
                 Button {
-                    openURL(AppInfo.coffeeURL)
+                    openURL(AppInfo.repositoryURL)
                 } label: {
                     Label(l10n.s.supportIntroCoffeeButton,
                           systemImage: "cup.and.saucer.fill")

@@ -450,6 +450,7 @@ extension AppFeature {
     var hardwareUnsupportedReason: String? {
         switch self {
         case .fanControl:
+            guard AppInfo.hasDeveloperID else { return AssistantStrings.current.fanUnavailable }
             return FanControlHardware.hasControllableFan
                 ? nil : FeatureStrings.fanControl(L10n.shared.language).noFans
         default:

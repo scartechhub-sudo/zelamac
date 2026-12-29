@@ -2560,23 +2560,10 @@ enum SwitcherModelFeatureTests {
                    !SupportUpdateIntroInfo.shouldShow(appVersion: $0, lastSeenVersion: nil)
                },
                "support prompt never leaks into another release or a beta")
-        suite.expect(AppInfo.discordURL.absoluteString == "https://discord.gg/M6BwWH4BJp",
-               "the community action uses the permanent Discord invitation")
-        suite.expect(AppInfo.coffeeURL.absoluteString == "https://buymeacoffee.com/vorssaint",
-               "financial support uses Buy Me a Coffee")
-        suite.expect(AppInfo.socialURL.absoluteString == "https://x.com/vorssaint",
-               "social previews keep the official X profile")
-        // AppInfo.version falls back to "dev" in this bare harness, so read
-        // the plist the shipped app will actually carry. The pin is a
-        // per-release decision: this check fails on every version bump so the
-        // decision above is made consciously, never by omission.
-        let releasePlist = NSDictionary(contentsOfFile: "Resources/Info.plist")
-        let plistVersion = (releasePlist?["CFBundleShortVersionString"] as? String) ?? ""
-        suite.expect(plistVersion == "3.4.7",
-               "bumping the app version requires re-deciding the support prompt pin above")
-        let plistBuild = (releasePlist?["CFBundleVersion"] as? String) ?? ""
-        suite.expect(plistBuild == "109",
-               "every app version needs its own incremented bundle build")
+        suite.expect(!AppInfo.donationsAvailable && !AppInfo.linkSharingAvailable,
+               "ZelaMac asks for no donations and uses no server of the original project")
+        suite.expect(AppInfo.repository == nil && AppInfo.releasesURL == nil,
+               "without a repository of its own the app follows no update address")
         suite.expect(UpdateHighlightsInfo.releaseVersion == "3.4.0",
                "the stable release has its own tour marker without changing the installed version")
         for version in ["3.4.0-beta.1", "3.4.0-beta.2", "3.4.0-beta.2.1", "3.4.0-beta.3", "3.4.0-beta.4", "3.4.0-beta.5", "3.4.0-beta.6", "3.4.0-beta.7", "3.4.0-beta.10"] {

@@ -171,9 +171,9 @@ enum NotchActivityTests {
         suite.expect(Defaults.registeredDefaults[DefaultsKey.notchTimerSoundEnabled] as? Bool == true
                && SettingsBackupSupport.exportKeys().contains(DefaultsKey.notchTimerSoundEnabled),
                "the sound preference is registered and included in settings backup")
-        suite.expect(Defaults.registeredDefaults[DefaultsKey.notchCoversMenus] as? Bool == true
+        suite.expect(Defaults.registeredDefaults[DefaultsKey.notchCoversMenus] as? Bool == false
                && SettingsBackupSupport.exportKeys().contains(DefaultsKey.notchCoversMenus),
-               "compact activity stays visible by default and the preference travels with settings backups")
+               "the island leaves app menus uncovered by default and the preference travels with settings backups")
         suite.expect(NotchSupport.coversMenus(in: defaults), "missing menu-cover preferences use the visible default")
         defaults.set(false, forKey: DefaultsKey.notchCoversMenus)
         suite.expect(!NotchSupport.coversMenus(in: defaults), "an explicit choice to leave menus uncovered is preserved")

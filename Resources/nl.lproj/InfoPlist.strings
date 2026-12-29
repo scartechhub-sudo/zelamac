@@ -14,7 +14,7 @@
 "NSCameraUsageDescription" = "ZelaMac toont je camera alleen in het voorvertoningsvenster dat je opent, zodat je vóór een gesprek kunt zien hoe je eruitziet. Er wordt niets opgenomen en niets verlaat je Mac.";
 
 /* macOS Downloads folder permission prompt. */
-"NSDownloadsFolderUsageDescription" = "ZelaMac controleert lokale metagegevens in Downloads om alleen bevestigde WhatsApp-bestanden die je kiest te bekijken, te ordenen of naar de prullenmand te verplaatsen. De opruimfunctie zoekt hier ook naar vergeten schermafbeeldingen als je die hier bewaart.";
+"NSDownloadsFolderUsageDescription" = "ZelaMac zoekt in Downloads naar dubbele kopieën en restanten en verplaatst alleen wat je toestaat naar de prullenmand.";
 
 /* macOS user-selected organizer destination prompts. */
 "NSDesktopFolderUsageDescription" = "ZelaMac ordent bevestigde WhatsApp-downloads in een doelmap die je uitdrukkelijk kiest. De opruimfunctie zoekt hier ook naar vergeten schermafbeeldingen als je die hier bewaart.";

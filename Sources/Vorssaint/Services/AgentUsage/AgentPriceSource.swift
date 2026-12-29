@@ -8,7 +8,9 @@ import Foundation
 /// day while the AI section is on and the person keeps prices up to date. The
 /// request carries no usage and nothing from this Mac.
 enum AgentPriceSource {
-    static let remote = URL(string: "https://raw.githubusercontent.com/vorssaint/vorssaint-utils/main/Resources/agent-prices.json")!
+    static var remote: URL? {
+        AppInfo.repository.flatMap { URL(string: "https://raw.githubusercontent.com/\($0)/main/Resources/agent-prices.json") }
+    }
     static let refreshInterval: TimeInterval = 86_400
     /// After a failed download, the next attempt waits this long.
     static let retryInterval: TimeInterval = 6 * 3_600
@@ -41,6 +43,7 @@ enum AgentPriceSource {
     /// The published list, checked before it is handed over; nil on any
     /// failure, which leaves the current list in place.
     static func download(completion: @escaping ((data: Data, list: AgentPriceList)?) -> Void) {
+        guard let remote else { completion(nil); return }
         AgentDownload.start(remote, limit: AgentPriceList.maximumSize) { data in
             guard let data, let list = AgentPriceList.decode(data) else { completion(nil); return }
             completion((data, list))

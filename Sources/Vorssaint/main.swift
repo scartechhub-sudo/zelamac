@@ -22,6 +22,9 @@ if CommandLine.arguments.contains("--selftest") {
 if CommandLine.arguments.contains("--sensors") {
     SensorDump.runAndExit()
 }
+if CommandLine.arguments.contains(AssistantProbe.flag) {
+    AssistantProbe.runAndExit()
+}
 if CommandLine.arguments.contains("--uninstall") {
     Uninstaller.runAndExit()
 }

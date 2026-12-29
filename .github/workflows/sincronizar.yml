@@ -1,0 +1,62 @@
+# Monday: brings the latest stable Vorssaint into a pull request. A person reviews and merges it.
+name: Sincronizar com o Vorssaint
+
+on:
+  schedule:
+    - cron: "17 11 * * 1"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency: sincronizar
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: Merge
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tag="$(gh api repos/vorssaint/vorssaint-utils/releases/latest --jq .tag_name)"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Unexpected tag: $tag"; exit 1; }
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          # An open review keeps its commits: never rebuild its branch.
+          if git rev-parse -q --verify "refs/remotes/origin/sync/$tag" >/dev/null; then
+            echo "sync/$tag already exists"; echo "status=3" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          status=0; ./Tools/sync-upstream.sh "$tag" || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          [[ $status == 0 || $status == 3 || $status == 4 ]]
+      - name: Open the pull request
+        if: steps.merge.outputs.status == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.merge.outputs.tag }}
+        run: |
+          branch="sync/$TAG"
+          git push origin "HEAD:refs/heads/$branch" upstream-rebranded
+          gh pr view "$branch" >/dev/null 2>&1 || gh pr create --base main --head "$branch" \
+            --title "Sincronizar com Vorssaint $TAG" \
+            --body "Traz as mudanças do Vorssaint $TAG com a identidade do ZelaMac. Antes de aceitar: rever as notas em CHANGELOG.md, testar a tela cheia, a aba IA e a limpeza com desfazer."
+          gh workflow run ci.yml --ref "$branch"
+      - name: Ask for help with conflicts
+        if: steps.merge.outputs.status == '4'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.merge.outputs.tag }}
+        run: |
+          title="Conflitos ao trazer o Vorssaint $TAG"
+          [[ -n "$(gh issue list --search "in:title \"$title\"" --json number --jq '.[].number')" ]] \
+            || gh issue create --title "$title" --body "Rode ./Tools/sync-upstream.sh $TAG no computador, resolva os conflitos e abra um pull request."

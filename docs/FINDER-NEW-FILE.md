@@ -6,7 +6,7 @@ Right-click the background of a supported Finder folder, including a local Deskt
 
 When Finder omits the context menu, as it can on a Desktop or Documents folder synced with iCloud Drive, open that folder in a Finder window. Choose **View > Customize Toolbar**, drag **New File** to the toolbar and click **Done**. The button offers the same enabled templates in the same order. It creates the document in the current folder when Finder identifies the destination. Otherwise, choose the destination in the folder picker. Cancelling closes the picker without creating a file. The toolbar works without granting Automation, Accessibility or Full Disk Access.
 
-In narrow Finder windows, look under **»**. If you remove the button, open **Finder > New File** in Vorssaint settings and select **Restore toolbar button**. Vorssaint can place the button back using existing Accessibility access. If a manual step is needed, the settings show how to drag it back in Finder.
+In narrow Finder windows, look under **»**. If you remove the button, open **Finder > New File** in ZelaMac settings and select **Restore toolbar button**. ZelaMac can place the button back using existing Accessibility access. If a manual step is needed, the settings show how to drag it back in Finder.
 
 ## Custom documents
 

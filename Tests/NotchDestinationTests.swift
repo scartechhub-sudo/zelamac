@@ -240,7 +240,7 @@ enum NotchDestinationContract {
         let families: [(MetricDetailKind, AppFeature)] = [
             (.cpu, .monitorCPU), (.gpu, .monitorGPU), (.memory, .monitorMemory),
             (.network, .monitorNetwork), (.disk, .monitorDisk),
-            (.battery, .monitorPower), (.power, .monitorPower), (.fan, .fanControl),
+            (.battery, .monitorPower), (.power, .monitorPower),
             (.connectedDevices, .connectedDevices),
         ]
         for (metric, feature) in families {
@@ -266,8 +266,8 @@ enum NotchDestinationContract {
                "removing the last system family selects an available module without keeping its old detail")
         defaults.set(true, forKey: AppFeature.fanControl.availabilityKey)
         service.open(.system, metric: .fan)
-        suite.expect(service.modules.contains(.system) && service.selectedMetric == .fan,
-               "a separately installed fan feature exposes System and retains its direct detail")
+        suite.expect(service.modules.contains(.system) == AppInfo.hasDeveloperID,
+               "fan control exposes System only in a build that can drive the fans")
 
         QuickLauncherService.shared = QuickLauncherContract.Launcher()
         let launcher = QuickLauncherService.shared

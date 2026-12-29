@@ -1,0 +1,6 @@
+{
+  // Static site only: no code runs on the server. Build with Tools/build-site.py first.
+  "name": "zelamac",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "../dist/site" }
+}

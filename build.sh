@@ -449,6 +449,8 @@ if (( TEST )); then
         Sources/Vorssaint/Services/Recorder/RecorderBlurRegion.swift
         Sources/Vorssaint/Services/Recorder/RecorderEditDocument.swift
         Sources/Vorssaint/Core/AppInfo.swift
+        Sources/Vorssaint/Fork/AssistantStrings.swift
+        Sources/Vorssaint/Fork/DownloadsTidyEngine.swift
         Sources/Vorssaint/Core/GlobalShortcut.swift
         Sources/Vorssaint/Core/SymbolicHotKeys.swift
         Sources/Vorssaint/Services/SystemShortcutTakeoverSupport.swift
@@ -725,7 +727,9 @@ xattr -c -r build/AppIcon.iconset build/AppIcon.icns build/MenuBarIcon.png build
 ACTOOL_BIN="$(xcrun --find actool 2>/dev/null || true)"
 ICON_TMP="$(mktemp -d)"
 ADAPTIVE_SKIP=""
-if [[ -z "$ACTOOL_BIN" ]]; then
+if [[ ! -d Resources/Brand/AppIcon.icon ]]; then
+    ADAPTIVE_SKIP="no adaptive source"
+elif [[ -z "$ACTOOL_BIN" ]]; then
     ADAPTIVE_SKIP="actool not found (adaptive icons need Xcode 26+)"
 else
     echo "▸ Compiling adaptive icon catalog…"
@@ -800,6 +804,9 @@ if (( DEV )); then
     /usr/libexec/PlistBuddy -c "Add :VorssaintBuildCommit string '$SHA · $(date '+%Y-%m-%d %H:%M')'" "$STAGE/Contents/Info.plist"
     echo "  stamped dev build: $SHA"
 fi
+# The public "owner/name" repository, empty until the project is published.
+ZELA_REPOSITORY="${ZELA_REPOSITORY:-$(sed -n 's/^repository=//p' zelamac.conf 2>/dev/null)}"
+/usr/libexec/PlistBuddy -c "Add :ZelaRepository string $ZELA_REPOSITORY" "$STAGE/Contents/Info.plist"
 FAN_HELPER_VERSION="$(
     export LC_ALL=C
     /usr/bin/shasum -a 256 \

@@ -18,6 +18,7 @@ struct MetricsTests {
                 TestHarnessTests.run(suite)
                 PreferenceNamespaceTests.run(suite)
             }),
+            ("zelamac", { ZelaMacTests.run(suite) }),
             ("metrics", {
                 MetricsFeatureTests.run(suite)
                 DiskCapacityTests.run(suite)

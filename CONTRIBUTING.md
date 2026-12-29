@@ -1,6 +1,8 @@
-# Contributing to Vorssaint
+# Contributing to ZelaMac
 
-Vorssaint aims to stay small, native and readable. Contributions are accepted
+ZelaMac is a fork of [Vorssaint](https://github.com/vorssaint/vorssaint-utils). Its own code
+lives in `Sources/Vorssaint/Fork`; keep changes elsewhere small, so weekly merges stay easy.
+A fix that also helps Vorssaint is best sent there first. Contributions are accepted
 under GPL-3.0-or-later unless stated otherwise.
 
 ## Getting started
@@ -11,17 +13,17 @@ dependencies. `Package.swift` supports editor indexing; it does not assemble or
 sign the app bundle.
 
 ```sh
-git clone https://github.com/vorssaint/vorssaint-utils.git
-cd vorssaint-utils
-./build.sh --dev
-./build/VorssaintDeveloper --selftest
+git clone <this repository's address>
+cd <folder>
+./build.sh
+./build/ZelaMac --selftest
 ./build.sh --test
 ```
 
 To install and launch the separate Developer app, use `./build.sh --dev --install`.
 It has its own preferences and permissions and does not replace the official app.
-A plain `./build.sh` builds the optimized variant used by CI; its health check is
-`./build/Vorssaint --selftest`.
+Both options create a local signing identity in your keychain. A plain `./build.sh`
+builds the optimized variant used by CI.
 
 ### Stable signing
 
@@ -31,8 +33,7 @@ Keep that identity across rebuilds: ad-hoc signatures change with the binary and
 can invalidate macOS permission grants. Check the build output for signing
 failures. For stale grants, see [troubleshooting](docs/TROUBLESHOOTING.md#resetting-permissions).
 
-Official releases use Developer ID signing and notarization through the protected
-release workflow. Local signing does not produce an official release.
+ZelaMac has no Apple Developer ID yet, so releases are ad-hoc signed.
 
 ## Scope and implementation
 
@@ -54,7 +55,7 @@ over a new subsystem. Keep each PR focused on one independently useful change.
   permission prompts where applicable, and coverage tests.
 - New source files retain the project's SPDX license and copyright headers.
 
-Sensor changes should include a dump from `./build/Vorssaint --sensors` and the
+Sensor changes should include a dump from `./build/ZelaMac --sensors` and the
 Mac model. Selection logic lives in `TemperatureSensorSelector` and `SystemMonitor`.
 
 ## Validation
@@ -92,27 +93,12 @@ Refs #456
 ```
 
 Avoid `Closes` or `Fixes`: those close the issue at merge, before users receive
-the fix. The fix-status workflow tracks the reference, notifies the reporter when
-a stable release carries the fix, and can close the issue after two weeks without
-a response. If the PR addresses only part of an issue, say exactly which part.
+the fix. If the PR addresses only part of an issue, say exactly which part.
 
 For agent-assisted work, see [contributing with an agent](docs/AI-CONTRIBUTIONS.md).
-Bug reports and feature requests use the [issue forms](https://github.com/vorssaint/vorssaint-utils/issues/new/choose).
+Bug reports and feature requests use this repository's issue forms.
 Report vulnerabilities through [private security reporting](SECURITY.md).
 
 ## Releases (maintainers)
 
-Integrating into `main`, pushing a branch and opening a PR do not publish a release.
-Publication requires an explicit release decision, including beta or stable.
-
-Before sending a version tag, validate the final commit on `main`, confirm its
-verified signature, and match `Resources/Info.plist` and the release notes to the
-chosen version. Use a signed tag such as `vX.Y.Z-beta.N` or `vX.Y.Z`.
-Sending the tag starts [the release workflow](.github/workflows/release.yml).
-
-The protected `release-signing` environment holds the signing and notarization
-credentials. The workflow builds, signs and notarizes the app and DMG, then
-publishes an immutable release. Confirm publication succeeded; a pushed tag alone
-is not a published version. Beta releases remain prereleases and do not replace
-the latest stable release or its Homebrew cask. Do not move published tags or
-replace published artifacts.
+See [how versions are released](docs/ATUALIZACOES.md).

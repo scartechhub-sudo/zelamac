@@ -102,11 +102,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         // it. Each click still resolves the current process independently.
         _ = AssistiveKeyboard.isRunning
 
-        // Finish the on-disk rename for installs carried over from a pre-2.5
-        // build, or retire a leftover old-named bundle. Returns true when we are
-        // quitting to relaunch under the new name, so skip the rest of startup.
-        if BundleMigration.run() { return }
-
         DispatchQueue.global(qos: .utility).async {
             RecorderGIFWorkspace.sweep()
         }
@@ -199,6 +194,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
             MaxCapacityProbe.shared.refreshIfStale()
         }
         UpdateService.shared.startAutomaticChecks()
+        DownloadsTidyService.shared.start()
         NotificationCenter.default.addObserver(self, selector: #selector(appBecameActive),
                                                name: NSApplication.didBecomeActiveNotification, object: nil)
 
@@ -385,6 +381,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
 
     func applicationWillTerminate(_ notification: Notification) {
         isTerminating = true
+        AssistantModel.shared.stopNow()
         InputSourceBorrow.restore()
         if AppFeature.notch.isAvailable { NotchService.shared.stop(restoreCapture: false) }
         // Quitting properly means the start worked, whenever it happened.
@@ -2109,6 +2106,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
 
     func openFeedbackWindow(kind: FeedbackKind = .bug) {
         closePopover()
+        // ZelaMac has no feedback server: reports are public GitHub issues.
+        guard let issues = AppInfo.issuesURL else {
+            NSApp.activate(ignoringOtherApps: true)
+            let alert = NSAlert()
+            alert.messageText = AssistantStrings.current.feedbackUnavailable
+            alert.runModal()
+            return
+        }
+        NSWorkspace.shared.open(issues)
+    }
+
+    private func openLegacyFeedbackWindow(kind: FeedbackKind = .bug) {
         let host = NSHostingController(rootView: FeedbackView(initialKind: kind) { [weak self] in
             self?.feedbackWindow?.close()
         })
@@ -2725,6 +2734,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
     }
 
     private func showSupportUpdateIntroIfNeeded() -> Bool {
+        guard AppInfo.donationsAvailable else { return false }
         // Stable patches share one invitation, even if the first installed
         // version in this release series is a hotfix.
         guard SupportUpdateIntroInfo.shouldShow(

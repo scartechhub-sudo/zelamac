@@ -5,12 +5,12 @@ import Combine
 import Foundation
 
 enum UpdateShowcaseInfo {
-    static let releaseVersion = "3.1.4"
+    static let releaseVersion = "0.0.0-none"
     static let mediaAssetName = "vorssaint-3.1.4-showcase-1.mp4"
     static let mediaSHA256 = "88031b2b48708b8eb96248fef1143432a0600382b59ad5ea39e0746af27ab9e8"
 
     static var remoteMediaURL: URL {
-        URL(string: "https://github.com/vorssaint/vorssaint-utils/releases/download/v\(releaseVersion)/\(mediaAssetName)")!
+        URL(string: "https://showcase.invalid/\(mediaAssetName)")!
     }
 
     static var localDeveloperMediaURL: URL? {

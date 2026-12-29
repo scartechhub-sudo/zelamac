@@ -27,7 +27,7 @@ final class UpdateService: ObservableObject {
     /// preview. Set alongside `.available`; cleared otherwise.
     @Published private(set) var availableNotes: String?
 
-    private let repository = "vorssaint/vorssaint-utils"
+    private var repository: String { AppInfo.repository ?? "" }
     private var downloadURL: URL?
     /// Size the release advertises for the asset, used to bound the download.
     private var downloadExpectedBytes: Int64?
@@ -116,6 +116,10 @@ final class UpdateService: ObservableObject {
         if case .checking = state { return }
         if case .downloading = state { return }
         if case .installing = state { return }
+        guard AppInfo.repository != nil else {
+            state = manual ? .failed(AssistantStrings.current.updatesUnavailable) : .idle
+            return
+        }
         state = .checking
 
         let endpoint = includeBetaUpdates
@@ -208,6 +212,12 @@ final class UpdateService: ObservableObject {
     func downloadAndInstall() {
         if AppInfo.isDeveloperBuild { return }  // never replace the local dev build over itself
         guard let downloadURL else { return }
+        // Without a Developer ID there is no signature the installer could
+        // check, so the person downloads the release from the browser.
+        guard AppInfo.hasDeveloperID else {
+            if let page = AppInfo.releasesURL { NSWorkspace.shared.open(page) }
+            return
+        }
         // Pre-flight BEFORE spending the download: a translocated app or one
         // running from a read-only volume (the mounted DMG) can never be
         // replaced in place, so say so now instead of after the download.

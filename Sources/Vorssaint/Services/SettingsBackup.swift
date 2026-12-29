@@ -171,7 +171,8 @@ enum SettingsBackup {
             defaults.removeObject(forKey: DefaultsKey.appVolumes)
             defaults.set([String: Double](), forKey: DefaultsKey.curvedAppVolumeBoosts)
         }
-        for (key, value) in settings where !mixerKeys.contains(key) {
+        // A file made by another app must not take the full screen button away.
+        for (key, value) in settings where !mixerKeys.contains(key) && key != DefaultsKey.windowMaximizeEnabled {
             defaults.set(value, forKey: key)
         }
         if replacingMissing, let shared = SettingsBackupSupport.sharedSwitcherPauseList(in: settings) {

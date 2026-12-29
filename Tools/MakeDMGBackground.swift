@@ -65,7 +65,7 @@ arrow.line(to: NSPoint(x: 348, y: arrowY))
 arrow.move(to: NSPoint(x: 330, y: arrowY + 16))
 arrow.line(to: NSPoint(x: 350, y: arrowY))
 arrow.line(to: NSPoint(x: 330, y: arrowY - 16))
-NSColor(calibratedRed: 0.40, green: 0.34, blue: 0.78, alpha: 0.9).setStroke()
+NSColor(srgbRed: 0.04, green: 0.43, blue: 0.37, alpha: 0.9).setStroke()
 arrow.stroke()
 
 NSGraphicsContext.restoreGraphicsState()
