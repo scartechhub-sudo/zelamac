@@ -19,7 +19,7 @@ O resto vem do Vorssaint: volume por app, monitor do sistema, janelas lado a lad
 
 Precisa de um Mac com chip Apple (M1 em diante) e macOS 14 ou mais novo.
 
-1. Baixe o `.dmg` na página de versões e arraste o ZelaMac para Aplicativos.
+1. [Baixe o ZelaMac](https://github.com/scartechhub-sudo/zelamac/releases/latest/download/ZelaMac.dmg) (ou veja o [site](https://zelamac.samuel-f-batista.workers.dev)) e arraste o ZelaMac para Aplicativos.
 2. Abra. O macOS vai bloquear, porque o app ainda não tem a assinatura paga da Apple. Feche o aviso.
 3. Em **Ajustes do Sistema › Privacidade e Segurança**, clique em **Abrir Mesmo Assim** ([explicação da Apple](https://support.apple.com/pt-br/102445)).
 
