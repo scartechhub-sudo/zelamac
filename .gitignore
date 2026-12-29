@@ -10,6 +10,8 @@ dist/
 *.cer
 *.p8
 *.key
+# Not a secret: the blank Keynote template.
+!/Resources/FinderNewFileTemplates/Blank.key
 *.mobileprovision
 *.keychain-db
 
