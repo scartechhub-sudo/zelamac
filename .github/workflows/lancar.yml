@@ -42,7 +42,7 @@ jobs:
           cp dist/ZelaMac-*.dmg dist/ZelaMac.dmg
           (cd dist && shasum -a 256 ZelaMac*.dmg > SHA256SUMS)
           awk -v v="${{ steps.version.outputs.version }}" 'index($0, "## [" v "]") == 1 {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > dist/notes.md
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: steps.version.outputs.new == 'true'
         with:
           name: release
